@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 200.378 54.762">
+  <defs>
+    <style>
+      .cls-1{fill:url(#linear-gradient-1)}
+      .cls-2{fill:url(#linear-gradient-2)}
+      .cls-3{fill:url(#linear-gradient-3)}
+      .cls-4{fill:url(#linear-gradient-4)}
+      .cls-5{fill:url(#linear-gradient-5)}
+      .cls-6{fill:url(#linear-gradient-6)}
+      .cls-7{fill:url(#linear-gradient-7)}
+      .cls-8{fill:url(#linear-gradient-8)}
+      .cls-9{fill:url(#linear-gradient-9)}
+      .cls-10{fill:url(#linear-gradient-10)}
+    </style>
+    <linearGradient id="linear-gradient-1" x1="119.531" y1="-1.113" x2="115.693" y2="59.461" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#cbc6c0"/>
+      <stop offset="1" stop-color="#b4aaac"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-2" x1="164.613" y1="-1.128" x2="159.289" y2="59.48" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#cbc6c0"/>
+      <stop offset="1" stop-color="#b4aaac"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-3" x1="80.114" y1="9.293" x2="76.571" y2="58.318" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#cbc6c0"/>
+      <stop offset="1" stop-color="#b4aaac"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-4" x1="46.49" y1="36.234" x2="40.708" y2="55.224" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#cbc6c0"/>
+      <stop offset="1" stop-color="#b4aaac"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-5" x1="47.881" y1="-0.24" x2="40.05" y2="25.492" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#cbc6c0"/>
+      <stop offset="1" stop-color="#b4aaac"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-6" x1="16.661" y1="0.101" x2="13.194" y2="55.747" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.487" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#ffffff"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-7" x1="63.941" y1="9.974" x2="61.942" y2="22.594" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.487" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#ffffff"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-8" x1="93.111" y1="-0.126" x2="89.772" y2="54.207" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.487" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#ffffff"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-9" x1="132.926" y1="-0.149" x2="129.577" y2="54.265" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.487" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#ffffff"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-10" x1="181.109" y1="29.37" x2="178.085" y2="53.637" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.487" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#ffffff"/>
+    </linearGradient>
+  </defs>
+  <title>isotype-white</title>
+  <g id="Layer_6" data-name="Layer 6">
+    <g>
+      <path d="M107.03 10.894 C107.03 10.894 109.31 18.941 112.288 37.048 C114.815 52.409 115.832 53.14 116.833 53.188 C116.841 53.188 116.848 53.188 116.856 53.189 C116.856 53.189 119.754 54.125 125.242 35.672 C125.242 35.672 122.309 16.903 117.82 3.956 C117.82 3.956 114.255 -8.489 107.03 10.894 Z" class="cls-1"/>
+      <path d="M147.273 9.812 C147.273 9.812 148.825 16.123 151.984 38.664 C151.984 38.664 153.572 52.626 164.119 53.09 C164.119 53.09 167.943 53.901 172.534 51.343 C172.534 51.343 164.761 50.418 162.4 21.013 C162.4 21.013 160.266 -0.592 154.269 0.021 C154.269 0.021 150.924 0.302 147.273 9.812 Z" class="cls-2"/>
+      <path d="M68.574 15.76 C68.574 15.76 70.72 21.47 72.444 35.97 C74.168 50.469 74.974 52.738 76.952 53.235 C76.952 53.235 79.816 54.41 85.386 35.132 C85.386 35.132 84.888 23.062 81.268 14.49 C77.712 6.07 71.021 12.046 68.574 15.76 Z" class="cls-3"/>
+      <path d="M55.092 36.59 C55.092 36.59 47.625 37.097 43.15 37.001 C41.159 40.605 39.1 51.532 27.659 51.669 C27.659 51.669 29.826 54.224 36.387 52.859 C40.033 52.1 43.071 51.133 46.453 48.855 C52.823 44.563 55.092 36.59 55.092 36.59 Z" class="cls-4"/>
+      <path d="M22.378 0.642 C22.378 0.642 44.261 -2.043 47.945 6.502 C50.487 12.398 54.134 20.335 59.53 22.37 C59.53 22.37 49.184 23.348 45.99 22.456 C41.794 21.284 40.493 15.96 38.605 11.811 C36.985 8.249 33.771 1.442 22.378 0.642 Z" class="cls-5"/>
+      <path d="M22.279 0.602 C22.279 0.602 -0.371 0.964 0.005 28.993 C0.358 55.335 22.769 58.009 38.759 52.225 C38.759 52.225 13.874 57.187 13.257 29.561 C12.589 -0.315 35.276 0.444 35.276 0.444 C30.012 0.011 25.141 0.422 22.279 0.602 Z" class="cls-6"/>
+      <path d="M59.53 22.37 C59.53 22.37 62.762 22.576 67.666 16.816 C72.57 11.055 74.077 10.279 76.68 10.207 C76.68 10.207 68.915 9.73 64.207 10.255 C64.207 10.255 62.315 10.88 59.76 13.904 C56.686 17.541 55.545 18.135 54.336 18.272 C54.336 18.272 56 21.017 59.53 22.37 Z" class="cls-7"/>
+      <path d="M77.066 53.245 C77.066 53.245 87.421 53.182 89.912 52.979 C89.912 52.979 91.83 53.683 94.653 45.553 C97.476 37.422 105.801 11.706 110.529 3.372 C110.529 3.372 112.514 0.081 114.391 0.023 C114.391 0.023 105.868 0.064 100.678 0.444 C100.678 0.444 98.947 -0.212 95.513 7.08 C95.513 7.08 92.184 13.706 85.374 34.983 C85.374 34.983 79.977 52.241 77.066 53.245 Z" class="cls-8"/>
+      <path d="M116.833 53.188 C116.833 53.188 118.57 52.367 121.045 47.228 C123.299 42.547 131.613 16.635 131.613 16.635 C131.613 16.635 137.521 1.131 141.067 0.49 C144.613 -0.152 154.269 0.021 154.269 0.021 C154.269 0.021 150.857 0.357 147.302 9.886 C145.44 14.874 135.133 44.418 135.133 44.418 C135.133 44.418 132.607 52.792 129.932 52.925 C127.256 53.058 122.962 53.511 116.833 53.188 Z" class="cls-9"/>
+      <path d="M166.579 53.163 C166.579 53.163 174.231 53.261 179.511 44.147 C184.791 35.033 187.347 29.805 187.347 29.805 C187.347 29.805 196.657 29.195 200.378 29.544 C200.378 29.544 191.767 51.624 181.633 52.582 C181.633 52.582 173.469 53.406 166.579 53.163 Z" class="cls-10"/>
+    </g>
+  </g>
+</svg>

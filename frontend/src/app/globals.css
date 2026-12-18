@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Paleta Oficial — Manual de Identidad Cintas Malena (Edición 01 · 2026) */
+  --color-rojo-malena: #EA1F22;
+  --color-rojo-cinta: #B8211F;
+  --color-negro: #000000;
+  --color-obsidian: #0A0A0A;
+  --color-carbon: #141414;
+  --color-blanco: #FFFFFF;
+  --color-editorial: #F6F5F3;
+  --color-gris-plata: #C4BDBA;
+
+  --font-sans: var(--font-outfit), "Outfit", Arial, Helvetica, sans-serif;
+}
+
+:root {
+  --rojo-malena: #EA1F22;
+  --rojo-cinta: #B8211F;
+  --negro: #000000;
+  --obsidian: #0A0A0A;
+  --blanco: #FFFFFF;
+  --editorial: #F6F5F3;
+  --gris-plata: #C4BDBA;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #FFFFFF;
+  color: #000000;
+}
+
+body {
+  font-family: var(--font-outfit), "Outfit", Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: #EA1F22;
+  color: #FFFFFF;
+}
+
+/* Signature Kinetic Marquee */
+@keyframes marquee-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-marquee-left {
+  animation: marquee-left 34s linear infinite;
+}
+
+.animate-marquee-right {
+  animation: marquee-right 38s linear infinite;
+}
+
+/* Gentle continuous ribbon wave motion */
+@keyframes ribbon-flow {
+  0%, 100% {
+    transform: translateX(0) translateY(0);
+  }
+  50% {
+    transform: translateX(-2.5%) translateY(6px);
+  }
+}
+
+@keyframes ribbon-flow-reverse {
+  0%, 100% {
+    transform: translateX(0) translateY(0);
+  }
+  50% {
+    transform: translateX(2.5%) translateY(-6px);
+  }
+}
+
+.animate-ribbon-flow {
+  animation: ribbon-flow 14s ease-in-out infinite;
+}
+
+.animate-ribbon-flow-reverse {
+  animation: ribbon-flow-reverse 18s ease-in-out infinite;
+}
+
+/* Accessibility / Editorial Pause Animations Mode */
+.animations-paused *,
+.animations-paused *::before,
+.animations-paused *::after {
+  animation-play-state: paused !important;
+  transition-duration: 0.01ms !important;
+}
+
+/* Industrial chamfered accent clip (subtle gencherry nod) */
+.clip-chamfer {
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+}
