@@ -2,9 +2,7 @@ import type { Metadata } from 'next'
 import { Outfit } from 'next/font/google'
 import './globals.css'
 import { MotionProvider } from '@/components/motion/MotionContext'
-import { Header } from '@/components/layout/Header'
-import { Footer } from '@/components/layout/Footer'
-import { WhatsAppFloat } from '@/components/layout/WhatsAppFloat'
+import { SiteChrome } from '@/components/layout/SiteChrome'
 
 const outfit = Outfit({
   subsets: ['latin'],
@@ -34,10 +32,7 @@ export default function RootLayout({
     <html lang="es" className={outfit.variable}>
       <body className="min-h-screen bg-white text-black antialiased">
         <MotionProvider>
-          <Header />
-          <main>{children}</main>
-          <Footer />
-          <WhatsAppFloat />
+          <SiteChrome>{children}</SiteChrome>
         </MotionProvider>
       </body>
     </html>

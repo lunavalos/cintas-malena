@@ -108,3 +108,132 @@ body {
 .clip-chamfer {
   clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
 }
+
+/* Brand Logo Preloader — GPU-composited ribbon unfurl & curtain lift */
+@keyframes cm-ribbon-unfurl {
+  0% {
+    transform: translateX(-212px);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes cm-ribbon-settle {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cm-glyph-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(44px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cm-thread-sweep {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes cm-caption-fade {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.cm-preloader {
+  transition:
+    transform 0.68s cubic-bezier(0.77, 0, 0.175, 1),
+    opacity 0.52s ease-out;
+  will-change: transform, opacity;
+}
+
+.cm-preloader-stage {
+  transition:
+    transform 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.32s ease-out;
+}
+
+.cm-preloader[data-state='exiting'] {
+  pointer-events: none;
+  transform: translate3d(0, -100%, 0);
+}
+
+.cm-preloader[data-state='exiting'] .cm-preloader-stage {
+  opacity: 0;
+  transform: translate3d(0, -18px, 0);
+}
+
+/* Opt in to entry motion when the user has not requested reduced motion */
+@media (prefers-reduced-motion: no-preference) {
+  .cm-preloader-ribbon-mask {
+    animation: cm-ribbon-unfurl 0.85s cubic-bezier(0.22, 0.85, 0.32, 1) both;
+  }
+
+  .cm-preloader-ribbon {
+    animation: cm-ribbon-settle 0.72s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .cm-preloader-glyph {
+    animation: cm-glyph-rise 0.62s cubic-bezier(0.16, 1, 0.3, 1) var(--cm-glyph-delay, 260ms) both;
+  }
+
+  .cm-preloader-thread {
+    animation: cm-thread-sweep 1.15s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both;
+  }
+
+  .cm-preloader-caption {
+    animation: cm-caption-fade 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.55s both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cm-preloader {
+    transition: opacity 0.22s ease-out;
+  }
+
+  .cm-preloader[data-state='exiting'] {
+    transform: none;
+    opacity: 0;
+  }
+
+  .cm-preloader[data-state='exiting'] .cm-preloader-stage {
+    transform: none;
+    opacity: 0;
+  }
+}
+
+/* Native Modal Dialog scroll containment & Cintas Malena backdrop */
+dialog.cm-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.cm-dialog::backdrop {
+  background: rgba(10, 10, 10, 0.62);
+  backdrop-filter: blur(6px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
