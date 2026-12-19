@@ -13,7 +13,7 @@
     "seed": "cross-env NODE_OPTIONS=--no-deprecation tsx --env-file=.env src/seed.ts"
   },
   "dependencies": {
-    "@payloadcms/db-sqlite": "3.37.0",
+    "@payloadcms/db-postgres": "3.37.0",
     "@payloadcms/next": "3.37.0",
     "@payloadcms/richtext-lexical": "3.37.0",
     "@payloadcms/ui": "3.37.0",

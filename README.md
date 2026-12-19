@@ -23,7 +23,7 @@ Cintas Malena/
   - `/blog` y `/blog/[slug]` — Artículos dinámicos con renderizador de bloques (`BlockRenderer`) y **Live Preview en tiempo real** (`@payloadcms/live-preview-react`).
 
 ### Backend (`backend/`)
-- **Payload CMS v3** con SQLite local (`@payloadcms/db-sqlite`) y editor Lexical.
+- **Payload CMS v3** con **PostgreSQL** (`@payloadcms/db-postgres`) y editor Lexical.
 - **Colecciones:** `Artículos del Blog`, `Multimedia`, `Categorías`, `Usuarios`.
 - **Bloques Dinámicos de Contenido:**
   1. Texto Enriquecido
@@ -47,13 +47,16 @@ cp .env.example .env.local
 ```
 
 ### 2. Backend (Payload CMS — Puerto 3001)
+Asegúrate de tener una base de datos **PostgreSQL** corriendo (en local o creada desde **Coolify**) y configura `DATABASE_URI` en `backend/.env`.
+
 ```bash
 cd backend
 npm install --legacy-peer-deps
 npm run seed    # Opcional: carga categorías y artículos iniciales con bloques dinámicos
 npm run dev
 ```
-- Panel administrativo: `http://localhost:3001/admin`
+- Panel administrativo en el frontend (recomendado para el cliente): `http://localhost:3000/admin`
+- Panel nativo de Payload: `http://localhost:3001/admin`
 - API REST del blog: `http://localhost:3001/api/posts`
 
 ### 3. Frontend (Next.js — Puerto 3000)

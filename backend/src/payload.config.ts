@@ -1,7 +1,7 @@
 import path from 'path'
 import { fileURLToPath } from 'url'
 import { buildConfig } from 'payload'
-import { sqliteAdapter } from '@payloadcms/db-sqlite'
+import { postgresAdapter } from '@payloadcms/db-postgres'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import sharp from 'sharp'
 
@@ -14,12 +14,28 @@ const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
 
 const frontendURL = process.env.FRONTEND_URL || 'http://localhost:3000'
-const serverURL = process.env.SERVER_URL || 'http://localhost:3001'
+const serverURL =
+  process.env.SERVER_URL || process.env.NEXT_PUBLIC_SERVER_URL || 'http://localhost:3001'
+
+const extraOrigins = (process.env.EXTRA_ORIGINS || '')
+  .split(',')
+  .map((o) => o.trim())
+  .filter(Boolean)
+
+const allowedOrigins = Array.from(
+  new Set([
+    frontendURL,
+    serverURL,
+    'http://localhost:3000',
+    'http://localhost:3001',
+    ...extraOrigins,
+  ]),
+)
 
 export default buildConfig({
   serverURL,
-  cors: [frontendURL, serverURL],
-  csrf: [frontendURL, serverURL],
+  cors: allowedOrigins,
+  csrf: allowedOrigins,
   admin: {
     user: Users.slug,
     meta: {
@@ -47,9 +63,13 @@ export default buildConfig({
   typescript: {
     outputFile: path.resolve(dirname, 'payload-types.ts'),
   },
-  db: sqliteAdapter({
-    client: {
-      url: process.env.DATABASE_URI || 'file:./cintas-malena.db',
+  db: postgresAdapter({
+    push: true,
+    pool: {
+      connectionString:
+        process.env.DATABASE_URI ||
+        process.env.DATABASE_URL ||
+        'postgresql://postgres:postgres@127.0.0.1:5432/cintas_malena',
     },
   }),
   sharp,
