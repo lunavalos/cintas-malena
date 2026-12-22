@@ -19,7 +19,9 @@ export const metadata: Metadata = {
   description:
     'Empresa 100% poblana con más de 40 años fabricando cinta rígida tejida, elástico entorchado, agujetas, cordón e hilaza a la medida. Envíos a toda la República Mexicana.',
   icons: {
-    icon: '/brand/cintasmalena-isotype-512.png',
+    icon: [{ url: '/brand/favicon.png', type: 'image/png' }],
+    shortcut: '/brand/favicon.png',
+    apple: '/brand/favicon.png',
   },
 }
 

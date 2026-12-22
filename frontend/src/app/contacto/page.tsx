@@ -4,6 +4,8 @@ import { COMPANY } from '@/data/company'
 import { Reveal, SplitLine } from '@/components/motion/Reveal'
 import { ContactFormClient } from '@/components/contacto/ContactFormClient'
 
+export const dynamic = 'force-dynamic'
+
 export const metadata: Metadata = {
   title: 'Contacto',
   description:
@@ -11,6 +13,11 @@ export const metadata: Metadata = {
 }
 
 export default function ContactoPage() {
+  const recaptchaSiteKey =
+    process.env['NEXT_PUBLIC_RECAPTCHA_SITE_KEY'] ||
+    process.env['RECAPTCHA_SITE_KEY'] ||
+    ''
+
   return (
     <div>
       {/* Dark Editorial Hero — matching Nosotros, Productos & Blog guide, flush at y=0 */}
@@ -202,7 +209,7 @@ export default function ContactoPage() {
                 </p>
 
                 <div className="mt-8">
-                  <ContactFormClient />
+                  <ContactFormClient recaptchaSiteKey={recaptchaSiteKey} />
                 </div>
               </div>
             </Reveal>
