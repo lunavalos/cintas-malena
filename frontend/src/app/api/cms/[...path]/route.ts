@@ -1,10 +1,18 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { revalidatePath } from 'next/cache'
 
-const PAYLOAD_URL =
-  process.env.NEXT_PUBLIC_PAYLOAD_URL?.replace(/\/$/, '') || 'http://localhost:3001'
-
 const ALLOWED_ROOTS = new Set(['users', 'media', 'categories', 'posts'])
+
+function getPayloadBaseUrl(): string {
+  // Read via dynamic lookup so Next.js never freezes a stale build-time value on the server
+  const env = process.env
+  const raw =
+    env['PAYLOAD_INTERNAL_URL'] ||
+    env['PAYLOAD_URL'] ||
+    env['NEXT_PUBLIC_PAYLOAD_URL'] ||
+    'http://localhost:3001'
+  return raw.replace(/\/$/, '')
+}
 
 function normalizeSetCookie(cookie: string): string {
   return cookie.replace(/;\s*Domain=[^;]*/gi, '')
@@ -30,7 +38,8 @@ async function handleProxy(
     }
   }
 
-  const targetUrl = new URL(`/api/${path.join('/')}`, PAYLOAD_URL)
+  const payloadBaseUrl = getPayloadBaseUrl()
+  const targetUrl = new URL(`/api/${path.join('/')}`, payloadBaseUrl)
   targetUrl.search = req.nextUrl.search
 
   const forwardHeaders = new Headers()
@@ -65,7 +74,8 @@ async function handleProxy(
   let upstream: Response
   try {
     upstream = await fetch(targetUrl.toString(), init)
-  } catch {
+  } catch (err) {
+    console.error(`[api/cms] Error connecting to Payload (${payloadBaseUrl}):`, err)
     return NextResponse.json(
       {
         message:

@@ -121,6 +121,9 @@ export function resolveMediaUrl(
         if (rawUrl.startsWith('http://') || rawUrl.startsWith('https://')) {
           return rawUrl
         }
+        if (rawUrl.startsWith('/api/')) {
+          return `/api/cms/${rawUrl.slice('/api/'.length)}`
+        }
         return `${PAYLOAD_BASE_URL}${rawUrl.startsWith('/') ? '' : '/'}${rawUrl}`
       }
     }

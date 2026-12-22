@@ -89,6 +89,16 @@ export interface BlogPost {
 export const PAYLOAD_URL =
   process.env.NEXT_PUBLIC_PAYLOAD_URL?.replace(/\/$/, '') || 'http://localhost:3001'
 
+function getServerPayloadUrl(): string {
+  const env = process.env
+  const raw =
+    env['PAYLOAD_INTERNAL_URL'] ||
+    env['PAYLOAD_URL'] ||
+    env['NEXT_PUBLIC_PAYLOAD_URL'] ||
+    PAYLOAD_URL
+  return raw.replace(/\/$/, '')
+}
+
 function makeFallbackLexical(blocks: Array<{ type: 'h2' | 'p'; text: string }>): LexicalRichText {
   return {
     root: {
@@ -263,7 +273,9 @@ export function resolveMediaUrl(
   if (media && typeof media === 'object' && 'url' in media) {
     const url = (media as { url?: string }).url
     if (url) {
-      return url.startsWith('http') ? url : `${PAYLOAD_URL}${url}`
+      if (url.startsWith('http')) return url
+      if (url.startsWith('/api/')) return `/api/cms/${url.slice('/api/'.length)}`
+      return `${PAYLOAD_URL}${url}`
     }
   }
 
@@ -311,7 +323,7 @@ export async function getBlogPosts(limit = 20): Promise<{
     const controller = new AbortController()
     const timeout = setTimeout(() => controller.abort(), 3500)
 
-    const url = `${PAYLOAD_URL}/api/posts?where[status][equals]=published&sort=-publishedAt&limit=${limit}&depth=2`
+    const url = `${getServerPayloadUrl()}/api/posts?where[status][equals]=published&sort=-publishedAt&limit=${limit}&depth=2`
     const res = await fetch(url, {
       cache: 'no-store',
       signal: controller.signal,
@@ -355,7 +367,7 @@ export async function getBlogPostBySlug(
     const statusQuery = includeDraft
       ? '&draft=true'
       : '&where[status][equals]=published'
-    const url = `${PAYLOAD_URL}/api/posts?where[slug][equals]=${encodeURIComponent(
+    const url = `${getServerPayloadUrl()}/api/posts?where[slug][equals]=${encodeURIComponent(
       slug,
     )}${statusQuery}&limit=1&depth=2`
 
